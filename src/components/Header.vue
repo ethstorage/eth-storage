@@ -14,7 +14,7 @@
         <span class="item-text">Blog<img class="item-arrow" src="@/assets/arrow-right.png"/></span>
       </b-navbar-item>
       <b-navbar-item
-          href="https://file.w3q.w3q-g.w3link.io/0x67d0481cc9c2e9dad2987e58a365aae977dcb8da/dynamic_data_sharding_0_1_6.pdf"
+          href="https://0x93110da46fedab471a1762d8ac1d5f080b033e6a.3337.w3link.io/0x09d005525602d8164c2f6648eadfb2c19a67b541/dynamic_data_sharding.pdf"
           target="_blank">
         <span class="item-text">Technology<img class="item-arrow" src="@/assets/arrow-right.png"/></span>
       </b-navbar-item>
