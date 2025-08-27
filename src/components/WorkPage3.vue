@@ -12,6 +12,8 @@
 <style scoped>
 .home {
   background: #F9F7FF;
+	height: 100%;
+	width: 100%;
 }
 
 .work {

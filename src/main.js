@@ -19,6 +19,10 @@ import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { faInfoCircle } from '@fortawesome/free-solid-svg-icons';
 library.add(faInfoCircle)
 
+// register Swiper custom elements
+import { register } from 'swiper/element/bundle';
+register();
+
 const app = createApp(App);
 
 app.use(router);
