@@ -147,12 +147,17 @@ export default {
 .sub-input {
   background: transparent;
 }
-.sub-input >>> .el-input__inner {
-  background-color: transparent;
-  border: none;
+.sub-input :deep(.el-input__wrapper) {
+	background-color: transparent;
+	border: none;
+	box-shadow: none !important;
+	width: 100%;
+	height: 50px;
+}
+.sub-input :deep(.el-input__inner) {
   width: 100%;
   height: 50px;
-  padding-left: 20px;
+  padding-left: 10px;
   padding-right: 140px;
   color: #9588E5;
   font-size: 18px;
@@ -250,7 +255,7 @@ export default {
     margin-top: 20px;
     height: 44px;
   }
-  .sub-input >>> .el-input__inner {
+	.sub-input :deep(.el-input__inner) {
     height: 44px;
     padding-left: 15px;
     padding-right: 110px;

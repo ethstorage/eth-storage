@@ -25,8 +25,8 @@
               <b-dropdown v-model="gasPrice" :mobile-modal="false" aria-role="list">
                 <template #trigger>
                   <el-button class="cost-item-gas">
-                    Gas price {{gasPrice}} Gwei <i class="el-icon-arrow-down"></i>
-                  </el-button>
+                    Gas price {{gasPrice}} Gwei <ArrowDown style="width:12px; height:12px; margin-left: 5px" />
+									</el-button>
                 </template>
                 <b-dropdown-item
                     v-for="item in options"
@@ -86,6 +86,7 @@
 
 <script>
 import BigNumber from "bignumber.js";
+import { ArrowDown } from '@element-plus/icons-vue'
 
 export default {
   name: "HigherPage",
@@ -105,6 +106,9 @@ export default {
       }
     ],
   }),
+	components: {
+		ArrowDown
+	},
   computed: {
     ethCostStr() {
       const cost = this.toTokenUnitsBN(this.ethCost(), 18);
@@ -264,8 +268,8 @@ export default {
   border: none;
   font-family: Satoshi;
 }
-.cost-item-gas >>> .el-select__caret,
-.cost-item-gas >>> .el-input__suffix-inner {
+.cost-item-gas :deep(.el-select__caret),
+.cost-item-gas :deep(.el-input__suffix-inner) {
   color: #000 !important;
 }
 
@@ -326,11 +330,11 @@ export default {
   margin-bottom: 15px;
 }
 
-.slid-bar >>> .el-slider__bar {
+.slid-bar :deep(.el-slider__bar) {
   background-color: #5E2DE8;
 }
 
-.slid-bar >>> .el-slider__button {
+.slid-bar :deep(.el-slider__button) {
   border: 2px solid #5E2DE8;
 }
 

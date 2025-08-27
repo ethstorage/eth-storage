@@ -1,27 +1,29 @@
-import Vue from 'vue';
-import Buefy from 'buefy';
-import Element from 'element-ui';
-
-import {library} from '@fortawesome/fontawesome-svg-core';
-import {faInfoCircle} from '@fortawesome/free-solid-svg-icons';
-import {FontAwesomeIcon} from '@fortawesome/vue-fontawesome';
-
+import { createApp } from 'vue';
 import App from './App.vue';
-import router from './router';
+import router from './router/index.js';
 
-import 'element-ui/lib/theme-chalk/index.css';
-import 'buefy/dist/buefy.css';
-import './assets/main.css'
+// Vue 3 Buefy
+import Buefy from 'buefy'
+import 'buefy/dist/buefy.css'
+
+// Element Plus
+import ElementPlus from 'element-plus';
+import 'element-plus/dist/index.css';
+
+import './assets/main.css';
 import './assets/font/font.css';
 
-Vue.use(Element)
-Vue.use(Buefy);
+// fontawesome
+import { library } from '@fortawesome/fontawesome-svg-core'
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+import { faInfoCircle } from '@fortawesome/free-solid-svg-icons';
+library.add(faInfoCircle)
 
-library.add(faInfoCircle);
-Vue.component('font-awesome-icon', FontAwesomeIcon);
+const app = createApp(App);
 
-Vue.config.productionTip = false;
-new Vue({
-  router,
-  render: h => h(App)
-}).$mount('#app');
+app.use(router);
+app.use(ElementPlus);
+app.use(Buefy);
+app.component('font-awesome-icon', FontAwesomeIcon)
+
+app.mount('#app');
