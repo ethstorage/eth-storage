@@ -1,18 +1,19 @@
 <template>
   <div>
 		<div class="work-pc banner-layout">
-			<swiper-container
+			<Swiper
 					ref="swiperRef"
-					slides-per-view="1"
-					loop="true"
-					@swiperslidechange="onSlideChange"
+					:slides-per-view="1"
+					loop
+					@slideChange="onSlideChange"
+					@swiper="onSwiper"
 			>
-				<swiper-slide><WorkPage1 /></swiper-slide>
-				<swiper-slide><WorkPage2 /></swiper-slide>
-				<swiper-slide><WorkPage3 /></swiper-slide>
-				<swiper-slide><WorkPage4 /></swiper-slide>
-				<swiper-slide><WorkPage5 /></swiper-slide>
-			</swiper-container>
+				<SwiperSlide><WorkPage1 /></SwiperSlide>
+				<SwiperSlide><WorkPage2 /></SwiperSlide>
+				<SwiperSlide><WorkPage3 /></SwiperSlide>
+				<SwiperSlide><WorkPage4 /></SwiperSlide>
+				<SwiperSlide><WorkPage5 /></SwiperSlide>
+			</Swiper>
 
 			<div
 					class="my-arrow left-arrow"
@@ -59,15 +60,22 @@
 </template>
 
 <script>
-import { ref } from "vue";
+import { ref } from 'vue';
+import { Swiper, SwiperSlide } from 'swiper/vue';
 import WorkPage1 from "./WorkPage1.vue";
 import WorkPage2 from "./WorkPage2.vue";
 import WorkPage3 from "./WorkPage3.vue";
 import WorkPage4 from "./WorkPage4.vue";
 import WorkPage5 from "./WorkPage5.vue";
 
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
+
 export default {
   components: {
+		Swiper,
+		SwiperSlide,
     WorkPage1,
     WorkPage2,
     WorkPage3,
@@ -75,23 +83,22 @@ export default {
     WorkPage5,
   },
 	setup() {
-		const swiperRef = ref(null);
 		const currentColor = ref("#4AA6FF");
 		const colors = ["#4AA6FF", "#FF8972", "#9671FF", "#4AA6FF", "#FF8972"];
 
+		const swiperRef = ref(null);
+		const swiperInstance = ref(null);
+		const onSwiper = (swiper) => {
+			swiperInstance.value = swiper;
+		};
 		const onSlideChange = () => {
-			const swiperInstance = swiperRef.value?.swiper;
-			if (!swiperInstance) return;
-			const index = swiperInstance.realIndex;
+			if (!swiperInstance.value) return;
+			const index = swiperInstance.value.realIndex;
 			currentColor.value = colors[index % colors.length];
 		};
 
-		const goPrev = () => {
-			swiperRef.value.swiper.slidePrev();
-		};
-		const goNext = () => {
-			swiperRef.value.swiper.slideNext();
-		};
+		const goPrev = () => swiperInstance.value?.slidePrev();
+		const goNext = () => swiperInstance.value?.slideNext();
 
 		return {
 			swiperRef,
@@ -99,6 +106,7 @@ export default {
 			goPrev,
 			goNext,
 			onSlideChange,
+			onSwiper,
 		};
 	},
 }
