@@ -2,15 +2,7 @@
   <div class="footer-div">
     <div class="footer-top">
       <img class="footer-font" src="@/assets/footer-font.svg" />
-      <div class="subscribe-div">
-        <div class="subscribe-title">Sign Up for EthStorage Updates</div>
-        <div class="sub-layout">
-          <el-input class="sub-input" v-model="subscribeEmail" type="email" placeholder="Email Address"></el-input>
-          <el-button class="sub-button" :loading="subscribeProgress" @click="subscribe">
-            Subscribe
-          </el-button>
-        </div>
-      </div>
+      <Subscribe />
       <div class="footer-empty"/>
     </div>
     <div class="footer-b">
@@ -28,59 +20,14 @@
 </template>
 
 <script>
-import axios from "axios";
+import Subscribe from './Subscribe.vue';
 
 export default {
   name: "FooterPage",
-  data: () => ({
-    subscribeEmail: "",
-    subscribeProgress: false,
-  }),
-  computed: {
-    isEmail() {
-      const reg = /^[0-9a-zA-Z_.-]+[@][0-9a-zA-Z_.-]+([.][a-zA-Z]+){1,2}$/;
-      return reg.test(this.subscribeEmail);
-    }
-  },
+	components: {
+		Subscribe,
+	},
   methods: {
-    subscribe() {
-      if (!this.isEmail) {
-        this.$message({
-          showClose: true,
-          message: 'Invalid email address',
-          type: 'error'
-        });
-        return;
-      }
-      this.subscribeProgress = true;
-      axios.post(
-          'https://connect.mailerlite.com/api/subscribers',
-          {
-            "email": this.subscribeEmail
-          },
-          {
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json',
-              'Authorization': 'Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI0IiwianRpIjoiNGUxNmMwYTA0ZmJiMGVlOTRmYjA3YTNjY2FjODlmMDk5YWU3Zjk2MTBmMDA5MTRjODA0ZmM1Mzc4ZmZiZmY2MWUwMjdmNGNmMjhhNGU3M2EiLCJpYXQiOjE2NzY2MTc5MzUuNzMwNDY4LCJuYmYiOjE2NzY2MTc5MzUuNzMwNDcsImV4cCI6NDgzMjI5MTUzNS43MjU3MTksInN1YiI6IjM1ODk2MCIsInNjb3BlcyI6W119.w3Sv3VHOz5tQLpMx5MmlgAeMXQWS7wIQBYQ_vA7GBLtMMv2iQ81Zk2m5tTwmFYH-rTt2GnykNXwUFFLv5mt85DunUyicoCLWTUqfqGh1S0fvagJTMoX6d57jBNuZ4fWdFQY3rXTTQy4DdadWjas-TZMEVRHVkVMAO7VXYJu10VuobIgZyIr2_OvADuF71VHvKeCIBn22fm4_uRKdpViYDbRrskszL_p4xFX3aGbJu9kZTr8B3DIGQgBNmrxWXG2RVRqk8NAkdGVKkOKhqp2OujR4Ap_InKrvIQaf9iQjzhiqMtyarbhJrNMtxAyHYHA_xD9o0u6aOuZQD7PwA7IK03RiJQEDXXKML5k75Z0QSYbc9Y98enq-IbcM8_9VtP-yCucfCi2cNAdEicX8E7TE-Xkr54tGblQusErsnSDBFbULYK4mMiTjxi4lPytfLZj-9TIGWRCersgS9gA6-61XUlhTJ_Auf4SLoHa_EGgNkHimk_-prOCyOGasMsEuiOQSG2klTmjdclGy7OJrkzjNW-TkG7JdCwSmiGzX9iwZAPx6HlOPogkiE_wihFnlQ41tbw_fNoPdcjYNw9SVTctBAtryvvMVl0hLSRWNHm77v9SROrB6twC1x7-mZ3RwHGpA20TqZfgaPPVNHkmb3EusfOnv6oUJ7OACbp9SMTF8S_8'
-            }
-          }
-      ).then(() => {
-        this.subscribeProgress = false;
-        this.$message({
-          showClose: true,
-          message: 'Subscribe success',
-          type: 'success'
-        });
-      }).catch(() => {
-        this.subscribeProgress = false;
-        this.$message({
-          showClose: true,
-          message: 'Subscribe fail, Please try again!',
-          type: 'error'
-        });
-      });
-    },
     goTwitter(){
       window.open('https://twitter.com/EthStorage', "_blank");
     },
@@ -119,71 +66,6 @@ export default {
 .footer-font {
   width: 265px;
   height: 162px;
-}
-
-.subscribe-div {
-  display: flex;
-  flex-flow: column;
-  align-items: center;
-  justify-content: center;
-}
-.subscribe-title  {
-  color: #FFF;
-  text-align: center;
-  font-size: 24px;
-  font-style: normal;
-  font-weight: 700;
-  line-height: 24px;
-  font-family: Satoshi;
-}
-.sub-layout {
-  width: 500px;
-  margin-top: 25px;
-  background: #FFFFFF;
-  border: 2px solid #FFFFFF;
-  border-radius: 29px;
-  height: 52px;
-}
-.sub-input {
-  background: transparent;
-}
-.sub-input :deep(.el-input__wrapper) {
-	background-color: transparent;
-	border: none;
-	box-shadow: none !important;
-	width: 100%;
-	height: 50px;
-}
-.sub-input :deep(.el-input__inner) {
-  width: 100%;
-  height: 50px;
-  padding-left: 10px;
-  padding-right: 140px;
-  color: #9588E5;
-  font-size: 18px;
-  font-family: Satoshi;
-}
-.sub-button {
-  position: absolute !important;
-  z-index: 1;
-  right: 3px;
-  margin-top: 3px;
-  display: inline-flex;
-  height: 44px;
-  color: #FFFFFF;
-  background: #171F1A;
-  border-radius: 100px;
-  text-align: center;
-  font-size: 16px;
-  font-style: normal;
-  font-weight: 700;
-  line-height: 17px;
-  font-family: Satoshi;
-}
-.sub-button:focus,
-.sub-button:hover {
-  color: #FFFFFF;
-  background: rgba(56, 56, 56, 0.7);
 }
 
 .footer-empty {
