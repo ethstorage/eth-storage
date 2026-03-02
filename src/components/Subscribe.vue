@@ -114,8 +114,7 @@ window.handleCaptchaResponse = function () {
 	document.getElementById('sib-captcha').dispatchEvent(event);
 };
 
-let scriptsLoaded = false;
-
+// method
 function loadLink(href) {
 	if (document.querySelector(`link[href="${href}"]`)) return;
 	const link = document.createElement('link');
@@ -140,11 +139,14 @@ function loadScript(src, isAsync = true, isDefer = false) {
 	});
 }
 
+// load
+loadLink('https://sibforms.com/forms/end-form/build/sib-styles.css');
+
+let scriptsLoaded = false;
 async function loadAssets() {
 	if (scriptsLoaded) return;
 
 	try {
-		loadLink('https://sibforms.com/forms/end-form/build/sib-styles.css');
 		await loadScript('https://www.google.com/recaptcha/api.js?hl=en', true, false);
 		await loadScript('https://sibforms.com/forms/end-form/build/main.js', false, true);
 		scriptsLoaded = true;
@@ -154,7 +156,6 @@ async function loadAssets() {
 }
 
 let observer = null;
-
 function loadWatch() {
 	const errorPanel = document.getElementById('error-message');
 	const successPanel = document.getElementById('success-message');
@@ -219,13 +220,13 @@ function loadWatch() {
 	});
 }
 
-onMounted(async () => {
+onMounted(async() => {
 	await loadAssets();
 	loadWatch();
 });
 
 onUnmounted(() => {
-	if (observer) observer.disconnect();
+	observer?.disconnect();
 });
 </script>
 
@@ -280,6 +281,9 @@ onUnmounted(() => {
 	font-family: 'Satoshi', sans-serif !important;
 	line-height: normal;
 	outline: none;
+}
+.subscribe-div .entry__field input {
+	border: none !important;
 }
 .subscribe-div input:-webkit-autofill,
 .subscribe-div input:-webkit-autofill:hover,
@@ -361,5 +365,45 @@ onUnmounted(() => {
 :deep(#error-message),
 :deep(#success-message) {
 	display: none !important;
+}
+
+@media screen and (max-width: 500px) {
+	.subscribe-title  {
+		font-size: 18px;
+	}
+
+	.subscribe-div .sib-form {
+		width: 92%;
+	}
+
+	.subscribe-div .entry__field {
+		height: 44px !important;
+		padding-left: 15px !important;
+		padding-right: 110px !important;
+		font-size: 14px !important;
+	}
+
+	.subscribe-div .sub-button_layout {
+		top: 6px;
+		right: 3px;
+	}
+	.subscribe-div .sib-form-block__button {
+		height: 40px !important;
+		padding: 0 20px !important;
+		font-size: 12px !important;
+	}
+}
+</style>
+
+<style>
+@media screen and (max-width: 500px) {
+	.sub-captcha-layout .sub-captcha-layout {
+		height: 63px;
+	}
+	div.g-recaptcha > div[style*="width: 304px"] {
+		width: 244px !important;
+		height: 63px !important;
+		margin: 0 !important;
+	}
 }
 </style>
