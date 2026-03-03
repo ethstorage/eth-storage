@@ -1,7 +1,7 @@
 <template>
 	<div class="subscribe-div">
 		<div class="subscribe-title">Sign Up for EthStorage Updates</div>
-		<div class="sib-form" style="text-align: center; background-color: transparent">
+		<div class="sib-form" style="text-align: center; background-color: transparent;">
 			<div id="sib-form-container" class="sib-form-container">
 				<!-- error -->
 				<div id="error-message" class="sib-form-message-panel">
@@ -27,40 +27,29 @@
 							action="https://1d603ab0.sibforms.com/serve/MUIFAJAn-v6ScxSHYBEDhL1NsW-cRSJCSN4QeZJlyoJ2T1Y6p0Nd0QPAlcUguoT5IMXqmLHingrehZuHxSkZi99kZBLPkdnnFjQL2Wn4lSPdtA5REjrLtbviCOw-Xeqh6pJJyFP4uWkW1Qio8ZrO4jFFfVQAsjZaEsPQ3P2vbbhfJ2WiORbhfaOTEXuBzgKq6w0VLZU-vTVLliwu"
 							data-type="subscription"
 					>
-						<div class="sib-input sib-form-block">
-							<div class="form__entry entry_block">
-								<div class="form__label-row">
-									<div class="entry__field">
-										<input
-												class="input"
-												type="text"
-												id="EMAIL"
-												name="EMAIL"
-												autocomplete="off"
-												placeholder="EMAIL"
-												data-required="true"
-												required
-										/>
-									</div>
-								</div>
-								<label class="entry__error entry__error--primary"></label>
-							</div>
-						</div>
-						<div class="sub-captcha-layout">
-							<div class="sib-captcha sib-form-block">
+						<div>
+							<div class="sib-input sib-form-block">
 								<div class="form__entry entry_block">
 									<div class="form__label-row">
-										<div
-												class="g-recaptcha sib-visible-recaptcha"
-												id="sib-captcha"
-												data-sitekey="6LcDkncsAAAAAKc4GSD1e9O3axqomTmzaWPGMBPu"
-												data-callback="handleCaptchaResponse"
-												style="direction:ltr"
-										></div>
+										<div class="entry__field">
+											<input
+													class="input"
+													type="text"
+													id="EMAIL"
+													name="EMAIL"
+													autocomplete="off"
+													placeholder="EMAIL"
+													data-required="true"
+													required
+											/>
+										</div>
 									</div>
 									<label class="entry__error entry__error--primary"></label>
 								</div>
 							</div>
+						</div>
+						<div class="sub-captcha-layout">
+							<div class="g-recaptcha" data-sitekey="6LdX5n0sAAAAAANv_dbHICCt3Fs16cGjMJwzVtGP" data-callback="invisibleCaptchaCallback" data-size="invisible" onclick="executeCaptcha"></div>
 						</div>
 						<div class="sub-button_layout">
 							<div class="sib-form-block" style="text-align: left">
@@ -69,11 +58,8 @@
 										form="sib-form"
 										type="submit"
 								>
-									<svg
-											class="icon clickable__icon progress-indicator__icon sib-hide-loader-icon"
-											viewBox="0 0 512 512"
-									>
-										<path d="M460.116 373.846l-20.823-12.022c-5.541-3.199-7.54-10.159-4.663-15.874 30.137-59.886 28.343-131.652-5.386-189.946-33.641-58.394-94.896-95.833-161.827-99.676C261.028 55.961 256 50.751 256 44.352V20.309c0-6.904 5.808-12.337 12.703-11.982 83.556 4.306 160.163 50.864 202.11 123.677 42.063 72.696 44.079 162.316 6.031 236.832-3.14 6.148-10.75 8.461-16.728 5.01z"/>
+									<svg class="icon clickable__icon progress-indicator__icon sib-hide-loader-icon" viewBox="0 0 512 512" style="">
+										<path d="M460.116 373.846l-20.823-12.022c-5.541-3.199-7.54-10.159-4.663-15.874 30.137-59.886 28.343-131.652-5.386-189.946-33.641-58.394-94.896-95.833-161.827-99.676C261.028 55.961 256 50.751 256 44.352V20.309c0-6.904 5.808-12.337 12.703-11.982 83.556 4.306 160.163 50.864 202.11 123.677 42.063 72.696 44.079 162.316 6.031 236.832-3.14 6.148-10.75 8.461-16.728 5.01z" />
 									</svg>
 									SUBSCRIBE
 								</button>
@@ -109,10 +95,6 @@ window.translation = {
 	},
 };
 window.AUTOHIDE = Boolean(0);
-window.handleCaptchaResponse = function () {
-	const event = new Event('captchaChange');
-	document.getElementById('sib-captcha').dispatchEvent(event);
-};
 
 // method
 function loadLink(href) {
@@ -147,8 +129,8 @@ async function loadAssets() {
 	if (scriptsLoaded) return;
 
 	try {
-		await loadScript('https://www.google.com/recaptcha/api.js?hl=en', true, false);
 		await loadScript('https://sibforms.com/forms/end-form/build/main.js', false, true);
+		await loadScript('https://www.google.com/recaptcha/api.js?hl=en', false, false);
 		scriptsLoaded = true;
 	} catch (error) {
 		console.error('Failed to load Brevo scripts:', error);
@@ -247,18 +229,18 @@ onUnmounted(() => {
 	font-family: Satoshi;
 }
 
-.subscribe-div .sib-container--vertical {
-	background: transparent !important;
-	border: none !important;
-	padding: 0 !important;
-	max-width: 100% !important;
-}
 .subscribe-div .sib-form {
 	position: relative;
 	background: transparent !important;
 	padding: 0 !important;
 	width: 500px;
-	margin-top: 16px;
+	margin-top: 25px;
+}
+.subscribe-div .sib-container--vertical {
+	background: transparent !important;
+	border: none !important;
+	padding: 0 !important;
+	max-width: 100% !important;
 }
 
 /* input */
@@ -335,11 +317,7 @@ onUnmounted(() => {
 }
 
 .subscribe-div .sub-captcha-layout {
-	margin: 6px auto 0;
-	padding: 0;
-	min-height: 78px;
-	display: flex;
-	justify-content: center;
+	display: none;
 }
 
 #sib-container input:-ms-input-placeholder {
@@ -397,9 +375,6 @@ onUnmounted(() => {
 
 <style>
 @media screen and (max-width: 500px) {
-	.sub-captcha-layout .sub-captcha-layout {
-		height: 63px;
-	}
 	div.g-recaptcha > div[style*="width: 304px"] {
 		width: 244px !important;
 		height: 63px !important;
