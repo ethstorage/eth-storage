@@ -1,7 +1,7 @@
 <template>
   <div class="header-banner">
     <p class="header-text">
-      🎉 EthStorage public testnet 2nd campaign launched. <a href="https://blog.ethstorage.io/building-unstoppable-dapps-on-ethereum-ethstorages-2nd-public-testnet-campaign/" target="_blank" class="w3q-link">Get involved</a> today!
+      🎉 EthStorage Mainnet Alpha is now live. Start exploring <a href="https://docs.ethstorage.io/dapp-developer-guide/tutorials/upload-your-file-folder-with-ethfs-cli" target="_blank" class="w3q-link">it</a> today!
     </p>
   </div>
 </template>
